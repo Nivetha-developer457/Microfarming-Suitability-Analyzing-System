@@ -1,0 +1,14 @@
+flask
+flask-cors
+flask-sqlalchemy
+flask-login
+PyJWT
+mysql-connector-python
+scikit-learn
+numpy
+pandas
+pillow
+python-dotenv
+psycopg2-binary
+tensorflow
+keras

@@ -58,7 +58,7 @@ Mini Project  2/
 
 ## 1. Database Setup
 
-The backend currently uses MySQL database `plantdb` and is configured in `MP-2/backend/app.py`.
+The backend uses the MySQL database `plantdb`. Database and signing-key settings are loaded from `MP-2/backend/.env`.
 
 Create the database in MySQL:
 
@@ -66,13 +66,14 @@ Create the database in MySQL:
 CREATE DATABASE IF NOT EXISTS plantdb;
 ```
 
-The default development connection in the source is:
+Create a private backend configuration file from the example:
 
-```text
-mysql+mysqlconnector://root:<password>@localhost/plantdb
+```powershell
+Copy-Item "MP-2\backend\.env.example" "MP-2\backend\.env"
+notepad "MP-2\backend\.env"
 ```
 
-Review `MP-2/backend/app.py` and change the database username, password, and host if they differ from your MySQL setup. Do not reuse real credentials from source or configuration in a public repository.
+Set `DATABASE_URL` to your MySQL connection URL and `SECRET_KEY` to a random value of at least 32 characters. Set `OPENWEATHERMAP_API_KEY` for live weather data. Keep `.env` private; it is excluded by `.gitignore`.
 
 Create the tables after the backend configuration is correct:
 
@@ -103,6 +104,7 @@ cd "MP-2"
 ```
 
 This script creates a Python 3.13 virtual environment and installs the packages from `backend/requirements.txt`.
+Create and configure `MP-2/backend/.env` as described above before starting the backend. To create an admin account, also set `ADMIN_EMAIL`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD` there before running `create_admin.py`.
 
 ### Manual setup
 
@@ -168,6 +170,8 @@ If a model is missing or not loading correctly, replace it with a valid trained 
 
 ## Environment Variables
 
+The backend uses the optional OpenWeatherMap key in `MP-2/backend/.env` for live weather data. Without it, lettuce growth prediction uses its built-in/dataset fallback values.
+
 The frontend supports optional values in `MP-2/project/.env`:
 
 ```dotenv
@@ -180,10 +184,9 @@ Some environment variables may be optional; the frontend can fall back to mock o
 
 Before publishing or sharing the repository:
 
-- Remove real API keys and database passwords
-- Change the JWT secret in `MP-2/backend/app.py`
-- Add `.env`, virtual environments, model downloads, and local database artifacts to `.gitignore`
-- Use separate development credentials
+- Never commit `.env` files, API keys, database passwords, or generated local databases
+- Use a unique `SECRET_KEY` and your own database credentials
+- Set admin account values in the backend `.env` only when running `create_admin.py`
 
 ## Main API Groups
 
@@ -226,7 +229,7 @@ npm run build
 
 - Confirm MySQL is running
 - Confirm database `plantdb` exists
-- Verify username and password in `MP-2/backend/app.py`
+- Verify `DATABASE_URL` in `MP-2/backend/.env`
 - Ensure `mysql-connector-python` is installed
 
 ### Backend will not start
@@ -257,7 +260,7 @@ Stop the process that owns the port with Task Manager or PowerShell, then restar
 - [Complete Setup Guide](MP-2/COMPLETE_SETUP_GUIDE.md)
 - [Quick Reference](MP-2/QUICK_REFERENCE.md)
 - [Backend Training Guide](MP-2/backend/COLAB_TRAINING_GUIDE.md)
-- [Frontend README](MP-2/project/README.md)
+- Frontend scripts are listed in [project/package.json](MP-2/project/package.json).
 
 ## License
 

@@ -1,0 +1,6 @@
+name,scientific_name,description,care_level,water_requirement,sunlight_requirement,growth_rate,suitable_locations,image_url,benefits,soil_type
+Basil,Ocimum basilicum,"Aromatic herb essential for cooking. Needs warmth and regular harvesting.",Easy,Medium,Full Sun,Fast,"Indoor,Balcony",,"Edible,Aromatic",Loamy
+Mint,Mentha,"Vigorous herb with refreshing scent. Best grown in pots.",Easy,High,Partial Shade,Fast,"Indoor,Kitchen",,"Edible,Aromatic,Medicinal",Loamy
+Rose,Rosa,"Classic flowering shrub. Requires care but rewards with beautiful blooms.",Hard,Medium,Full Sun,Medium,"Garden,Outdoor,Balcony",,"Flowering,Aromatic,Decorative",Clay
+Snake Plant,Sansevieria trifasciata,"Indestructible houseplant. Tolerates low light and neglect.",Easy,Low,Partial Shade,Slow,"Indoor,Bedroom,Office",,"Air Purifying,Decorative",Sandy
+Tomato,Solanum lycopersicum,"Productive vegetable for home gardens. Requires staking and consistent watering.",Medium,High,Full Sun,Fast,"Garden,Outdoor",,"Edible,Nutritious",Loamy

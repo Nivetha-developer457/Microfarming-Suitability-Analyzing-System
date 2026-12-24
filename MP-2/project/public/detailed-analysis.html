@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Analysis Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="bg-gray-50">
+  <div id="detailed-analysis-app">
+    <!-- Loading state -->
+    <div class="min-h-screen flex items-center justify-center" id="loading">
+      <div class="text-center">
+        <svg class="animate-spin h-12 w-12 text-blue-600 mx-auto mb-4" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <p class="text-gray-600">Loading detailed analysis...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Get analysis data quickly
+    const rawData = localStorage.getItem('latestAnalysis');
+    let analysisData = rawData ? JSON.parse(rawData) : null;
+    
+    if (!analysisData || !analysisData.healthStatus) {
+      document.getElementById('detailed-analysis-app').innerHTML = `
+        <div class="min-h-screen flex items-center justify-center">
+          <div class="text-center bg-white p-8 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold text-gray-800 mb-2">No Analysis Data Found</h2>
+            <p class="text-gray-600 mb-4">Please perform a plant analysis first.</p>
+            <button onclick="window.close(); setTimeout(function(){ if(!window.closed) window.history.back(); }, 100);" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+              Return to Plant Health Analysis
+            </button>
+          </div>
+        </div>
+      `;
+    } else {
+      const a = analysisData;
+      const isHealthy = a.healthStatus === 'Healthy';
+      const plantNameHtml = a.plantName
+        ? `<div class="flex items-center gap-3 bg-green-50 border border-green-200 rounded-xl px-5 py-3 mb-4 inline-flex">
+             <span class="text-2xl">🌿</span>
+             <div>
+               <p class="text-xl font-extrabold text-green-800 leading-tight">${a.plantName}</p>
+             </div>
+           </div>`
+        : '';
+
+      document.getElementById('detailed-analysis-app').innerHTML = `
+        <div class="bg-white border-b">
+          <div class="max-w-4xl mx-auto px-4 py-6">
+            <button onclick="window.history.back();" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 mb-4">← Return to Plant Health Analysis</button>
+            <h1 class="text-2xl font-semibold text-gray-800 text-center">Plant Analysis Report</h1>
+            <div class="text-center mt-3">${plantNameHtml}</div>
+          </div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 py-8">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="space-y-6">
+              <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-lg font-semibold mb-4">Plant Image</h2>
+                <img src="${a.imageUrl}" alt="Plant" class="w-full rounded-lg">
+              </div>
+              <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-lg font-semibold mb-4">Health Status</h2>
+                <div class="space-y-3">
+                  ${a.plantName ? `<div><span class="text-sm font-medium text-gray-700">Plant:</span> <span class="ml-2 font-bold text-green-700">🌿 ${a.plantName}</span></div>` : ''}
+                  <div><span class="text-sm font-medium text-gray-700">Status:</span> <span class="ml-2 font-semibold ${isHealthy ? 'text-green-600' : 'text-red-600'}">${a.healthStatus}</span></div>
+                  <div><span class="text-sm font-medium text-gray-700">Disease:</span> <p class="text-gray-800 mt-1">${a.diseaseDetected} - ${a.diseaseType}</p></div>
+                  <div><span class="text-sm font-medium text-gray-700">Confidence:</span> <span class="ml-2 font-semibold">${a.confidenceScore}%</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-6">
+              <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-lg font-semibold mb-4">Treatment</h2>
+                <p class="text-gray-700">${a.treatmentRecommendation}</p>
+              </div>
+              <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-lg font-semibold mb-4">Prevention</h2>
+                <p class="text-gray-700">${a.preventionTips}</p>
+              </div>
+              <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-lg font-semibold mb-4">After Care</h2>
+                <p class="text-gray-700">${a.postTreatmentCare}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
